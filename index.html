@@ -2590,7 +2590,7 @@ input {
 #choose svg{pointer-events:none;flex-shrink:0}
 .sel-shade{
   position:absolute;inset:0;background:#091332b8;
-  display:flex;pointer-events:auto;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+  display:flex;pointer-events:auto;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;
   padding:calc(12px + var(--safe-top,0px)) calc(12px + var(--safe-right,0px)) calc(16px + var(--safe-bottom,0px)) calc(12px + var(--safe-left,0px));
 }
 .sel-card{
@@ -2846,7 +2846,8 @@ input {
   min-height: 0;
   padding: var(--gap) var(--gap) calc(var(--gap) + 3px);
   overscroll-behavior: contain;
-  touch-action: pan-y;
+  /* On a portrait-locked device the game scroll axis is screen X. */
+  touch-action: pan-x pan-y;
   scrollbar-width: thin;
   scrollbar-color: #989cb1 transparent;
 }
